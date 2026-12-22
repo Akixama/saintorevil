@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Countries · Saint or Evil</title>
+<meta name="description" content="Which country confesses the most evil things? Which country judges the hardest?">
+<meta name="theme-color" content="#FFF4DE">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="wrap">
+  <header class="top" id="top"></header>
+  <h1 class="title" style="font-size:44px;text-align:left;margin:4px 0 4px">Countries</h1>
+  <p class="small" id="totals" style="margin:0"></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-from" aria-selected="true">Where the evil lives</button>
+    <button role="tab" id="tab-judges" aria-selected="false">Harshest judges</button>
+  </div>
+  <main id="root"><p class="center small" style="margin-top:60px">loading…</p></main>
+  <footer>Country comes from each person's connection. Nobody's city or IP is ever shown. Updates every minute.</footer>
+</div>
+<script type="module" src="/js/world.js"></script>
+</body>
+</html>

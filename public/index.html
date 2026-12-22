@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saint or Evil · confess anonymously, strangers decide</title>
+<meta name="description" content="Confess something anonymously. Strangers decide if you're a saint or evil. No sign-up.">
+<meta property="og:title" content="Saint or Evil">
+<meta property="og:description" content="Confess something anonymously. Strangers decide if you're a saint or evil.">
+<meta property="og:image" content="/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF4DE">
+<link rel="preload" href="/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="wrap">
+  <header class="top" id="top"></header>
+
+  <!-- 1. confess -->
+  <section id="v-confess">
+    <div class="hero-mascot" id="hero-mascot"></div>
+    <h1 class="title">Saint <span class="or">or</span> <span class="evil">Evil</span></h1>
+    <p class="lede">Confess something anonymously. Strangers decide what you are.</p>
+    <form id="confess-form" class="card" autocomplete="off">
+      <textarea id="text" maxlength="400" placeholder="something you've never told anyone…" aria-label="Your confession"></textarea>
+      <div class="row"><span class="small">say whatever you want</span><span class="count" id="count">0 / 280</span></div>
+    </form>
+    <div class="card self-card">
+      <div class="self-row">
+        <div class="mascot" id="self-mascot"></div>
+        <div style="flex:1;min-width:0">
+          <div class="label" style="margin:0">BEFORE STRANGERS DECIDE · WHAT ARE YOU?</div>
+          <div class="self-label" id="self-label">neutral</div>
+        </div>
+      </div>
+      <input class="dial" id="self" type="range" min="-5" max="5" step="1" value="0" aria-label="Rate yourself, saint to evil">
+      <div class="dial-ends"><span class="s">saint</span><span class="e">evil</span></div>
+      <div class="toggle" style="margin-top:14px">
+        <div><b>Let strangers message me</b><div class="small">Anonymous. Block anyone, any time.</div></div>
+        <label class="switch"><input type="checkbox" id="allow-msgs"><span></span></label>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="adult"> I'm 18 or older.</label>
+    <div id="turnstile"></div>
+    <button class="btn yellow block" id="confess-btn" disabled>Confess</button>
+    <div class="error hidden" id="confess-error"></div>
+    <p class="small center" style="margin-top:14px">No sign-up. Anonymous. Deleted after 30 days.<br>
+      <button class="linkish" id="just-judge">or just judge strangers →</button></p>
+    <div id="my-booths" class="hidden" style="margin-top:22px"></div>
+  </section>
+
+  <!-- 2. vanish -->
+  <section id="v-vanish" class="hidden"><div class="vanish-stage"><div class="vanish-text" id="vanish-text"></div></div></section>
+
+  <!-- 3. judge -->
+  <section id="v-judge" class="hidden">
+    <div class="gatebar" id="gatebar"></div>
+    <div id="judge-root"></div>
+  </section>
+
+  <!-- 4. done -->
+  <section id="v-done" class="hidden">
+    <div class="big-mascot" id="done-mascot"></div>
+    <h1 class="title" style="font-size:52px">You're live.</h1>
+    <p class="lede">Strangers are judging your confession right now.</p>
+    <div class="card">
+      <div class="label">YOUR BOOTH · SAVE THIS LINK</div>
+      <p class="small" style="margin:0">It's the only way back. No account, no recovery. This browser remembers it too.</p>
+      <div class="linkbox"><input id="booth-link" readonly><button class="btn small yellow" id="copy-link">Copy</button></div>
+      <a class="btn yellow block" id="go-booth">See my verdicts</a>
+      <div id="x-share" style="margin-top:10px"></div>
+    </div>
+    <p class="center"><button class="linkish" id="keep-judging">keep judging strangers →</button></p>
+  </section>
+  <!-- 5. blocked -->
+  <section id="v-blocked" class="hidden">
+    <div class="card center">
+      <h2>The booth can't take that one.</h2>
+      <p>Nothing sexual involving minors. That's the only rule. Your words weren't saved.</p>
+      <button class="btn yellow" id="blocked-back">Write something else</button>
+    </div>
+  </section>
+
+  <footer>made with spite and love · <a href="/about">about & safety</a><a href="/about#terms">terms</a></footer>
+</div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

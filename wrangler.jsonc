@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saintorevil",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": ["/", "/api/*", "/b/*", "/og/*"]
+  },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "saintorevil", "database_id": "a7073c2b-866b-443d-90fa-d5043fe68903" }
+  ],
+  "triggers": { "crons": ["17 * * * *"] },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "CONFESS_PER_HOUR": "1",
+    "JUDGE_GATE": "3",
+    "TURNSTILE_SITE_KEY": ""
+  }
+  // secrets (wrangler secret put): ANTHROPIC_API_KEY, IP_SALT, TURNSTILE_SECRET (optional)
+}
